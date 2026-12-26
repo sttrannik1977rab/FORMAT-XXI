@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 533 341" width="533" height="341">
+  <defs>
+    <linearGradient id="neonGrad" gradientUnits="userSpaceOnUse" x1="120" y1="87" x2="253" y2="255">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="50%" stop-color="#3CFFB0"/>
+      <stop offset="100%" stop-color="#A8FF00"/>
+    </linearGradient>
+    <radialGradient id="innerBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1E1E3A"/>
+      <stop offset="100%" stop-color="#0D0D1A"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6.67" result="blur1"/>
+      <feGaussianBlur stdDeviation="14.67" result="blur2"/>
+      <feMerge><feMergeNode in="blur2"/><feMergeNode in="blur1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.33" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Треугольник (масштаб 1/1.5) -->
+  <g filter="url(#glow)">
+    <path d="M 120 87
+             Q 87 171 120 255
+             Q 187 231 253 171
+             Q 187 111 120 87
+             Z"
+          fill="url(#innerBg)" stroke="url(#neonGrad)" stroke-width="8"
+          stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+
+  <!-- XXI по центру (масштаб 1/1.5) -->
+  <g filter="url(#softGlow)" stroke="url(#neonGrad)" stroke-width="5.33" stroke-linecap="round" fill="none">
+    <line x1="137" y1="148" x2="149" y2="193"/>
+    <line x1="149" y1="148" x2="137" y2="193"/>
+    <line x1="163" y1="148" x2="175" y2="193"/>
+    <line x1="175" y1="148" x2="163" y2="193"/>
+    <line x1="191" y1="148" x2="191" y2="193"/>
+  </g>
+
+  <!-- F (масштаб 1/1.5) -->
+  <text x="41" y="193" font-family="'Segoe UI', 'Arial', sans-serif" font-size="66.67" font-weight="700"
+        fill="url(#neonGrad)" filter="url(#softGlow)">F</text>
+  <!-- RMAT (масштаб 1/1.5) -->
+  <text x="268" y="193" font-family="'Segoe UI', 'Arial', sans-serif" font-size="66.67" font-weight="700"
+        fill="url(#neonGrad)" filter="url(#softGlow)">RMAT</text>
+</svg>

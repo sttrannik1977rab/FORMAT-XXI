@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 102" width="102" height="102">
+  <defs>
+    <linearGradient id="neonGrad" gradientUnits="userSpaceOnUse" x1="36" y1="26" x2="76" y2="76">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="50%" stop-color="#3CFFB0"/>
+      <stop offset="100%" stop-color="#A8FF00"/>
+    </linearGradient>
+    <radialGradient id="innerBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1E1E3A"/>
+      <stop offset="100%" stop-color="#0D0D1A"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2" result="blur1"/>
+      <feGaussianBlur stdDeviation="4.4" result="blur2"/>
+      <feMerge><feMergeNode in="blur2"/><feMergeNode in="blur1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="0.4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#glow)">
+    <path d="M 36 26
+             Q 26 51 36 76
+             Q 56 69 76 51
+             Q 56 33 36 26
+             Z"
+          fill="url(#innerBg)" stroke="url(#neonGrad)" stroke-width="2.4"
+          stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#softGlow)" stroke="url(#neonGrad)" stroke-width="1.6" stroke-linecap="round" fill="none">
+    <line x1="41.2" y1="44.4" x2="44.8" y2="58"/>
+    <line x1="44.8" y1="44.4" x2="41.2" y2="58"/>
+    <line x1="48.8" y1="44.4" x2="52.4" y2="58"/>
+    <line x1="52.4" y1="44.4" x2="48.8" y2="58"/>
+    <line x1="57.2" y1="44.4" x2="57.2" y2="58"/>
+  </g>
+</svg>
