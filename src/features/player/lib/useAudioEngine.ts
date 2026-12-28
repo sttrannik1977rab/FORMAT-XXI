@@ -9,6 +9,8 @@ import {
     setCurrentTime,
     setDuration,
     nextTrack,
+    selectSeekRequested,
+    clearSeekRequest,
 } from '@/features/player';
 import { selectTrackById } from "@/entities/track";
 
@@ -32,6 +34,7 @@ export const useAudioEngine = () => {
     const currentTrack = useAppSelector((state) => 
         currentTrackId ? selectTrackById(state, currentTrackId) : undefined,
     );
+    const seekRequested = useAppSelector(selectSeekRequested)
 
     /**
      * Типизированный ref.
@@ -204,7 +207,7 @@ export const useAudioEngine = () => {
         // Обязательно после смены src. Без load() браузер не начнёт загрузку нового файла.
         audio.load();
 
-       // Эффект сработает при смене трека 
+       // 3) Эффект сработает при смене трека 
     }, [currentTrack]);
 
     // --- Redux → аудио: play/pause ---
@@ -260,12 +263,24 @@ export const useAudioEngine = () => {
     // --- 6. Redux → аудио: seek (currentTime) ---
     // Пока не используем: seek будет через отдельный метод.
     // Когда добавим слайдер прогресса — раскомментируем.
-    // useEffect(() => {
-    //   const audio = audioRef.current;
-    //   if (!audio) return;
-    //   isSeekingRef.current = true;
-    //   audio.currentTime = currentTime;
-    //   isSeekingRef.current = false;
-    // }, [currentTime]);
+    useEffect(() => {
+        // Достаём аудио-элемент из ref.
+        const audio = audioRef.current;
+        // Защита
+        if (!audio) return;
+        if (seekRequested === null) return; // нет запроса — выходим
+
+        // Защита от цикла
+        // Флаг «мы сами двигаем».
+        isSeekingRef.current = true;
+        // Двигаеи аудио
+        audio.currentTime = seekRequested;
+        // Снимаем флаг
+        isSeekingRef.current = false;
+
+        // Сбрасываем запрос — он выполнен. Иначе эффект сработает снова при следующем рендере.
+        dispatch(clearSeekRequest());
+
+    }, [seekRequested, dispatch]);
 }
 

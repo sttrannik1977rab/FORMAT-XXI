@@ -1,16 +1,24 @@
-import { List, Typography } from 'antd';
+import { List, Typography, Empty } from 'antd';
 import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
-import {
-    selectTrackList,
-    selectTrackById,
-} from '@/entities/track';
+import { selectTrackList } from '@/entities/track';
 import {
     selectCurrentTrackId,
     setTrack,
     setStatus,
 } from '@/features/player';
+import type { ReactNode } from 'react';
 
 const { Text } = Typography;
+
+interface TrackListProps {
+    /**
+     * Дополнительные действия для каждого трека.
+     * Например, кнопка "Добавить в плейлист".
+     *
+     * Рендерится справа от названия трека.
+     */
+    renderActions?: (trackId: string) => ReactNode;
+}
 
 /**
  * Список треков.
@@ -18,8 +26,11 @@ const { Text } = Typography;
  * Клик по треку:
  * 1. setTrack — устанавливает текущий трек и очередь
  * 2. setStatus('playing') — запускает воспроизведение
+ * 
+ * renderActions — prop. Функция, которая принимает trackId 
+ * и возвращает ReactNode (кнопка «+»).
  */
-export const TrackList = () => {
+export const TrackList = ({ renderActions }: TrackListProps) => {
     const dispatch = useAppDispatch();
     const tracks = useAppSelector(selectTrackList);
     const currentTrackId = useAppSelector(selectCurrentTrackId);
@@ -32,24 +43,35 @@ export const TrackList = () => {
         dispatch(setStatus('playing'));
     };
 
+    if (tracks.length === 0) {
+        return <Empty description="No tracks yet" />
+    }
+
     return (
         <List
             dataSource={tracks}
             renderItem={(track, index) => {
-                const isCurrent = track.id === currentTrackId
+                const isCurrent = track.id === currentTrackId;
                 return (
                 <List.Item
-                    onClick={() => handleTrackClick(track.id, index)}
                     style={{
-                    cursor: 'pointer',
-                    background: isCurrent ? '#e6f4ff' : undefined,
-                    padding: '8px 16px',
+                        cursor: 'pointer',
+                        background: isCurrent ? '#e6f4ff' : undefined,
+                        padding: '8px 16px',
                     }}
+                    actions={
+                        renderActions ? [renderActions(track.id)] : undefined
+                    }
                 >
                     <List.Item.Meta
                         title={
-                            <Text strong={isCurrent}>{track.title}</Text>
-                        }
+                            <Text 
+                                strong={isCurrent}
+                                onClick={() => handleTrackClick(track.id, index)}
+                            >
+                                {track.title}
+                            </Text>
+                            }
                         description={track.artist}
                     />
                 </List.Item>

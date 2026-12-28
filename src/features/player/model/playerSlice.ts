@@ -73,7 +73,6 @@ const playerSlice = createSlice({
                 state.currentTrackId = state.queue[state.currentIndex];
                 state.currentTime = 0;
                 state.duration = 0;
-                state.status = 'loading';
             }
         },
         /**
@@ -85,8 +84,7 @@ const playerSlice = createSlice({
                 state.currentIndex -= 1;
                 state.currentTrackId = state.queue[state.currentIndex];
                 state.currentTime = 0;
-                state.duration = 0;
-                state.status = 'loading'; 
+                state.duration = 0; 
             }
         },
         /**
@@ -95,6 +93,24 @@ const playerSlice = createSlice({
         resetPlayer() {
             return initialPlayerState;
         },
+        /**
+         * Запросить перемотку.
+         * UI диспатчит при движении слайдера.
+         */
+        seek(state, action: PayloadAction<number>)  {
+            // Клампим в диапазон 0..duration
+            const time = Math.max(0, Math.min(action.payload, state.duration));
+            state.seekRequested = time;
+            state.currentTime = time; // оптимистично обновляем UI
+        },
+        /**
+         * Сбросить запрос перемотки.
+         * Хук диспатчит после применения seek к аудио.
+         */
+        clearSeekRequest(state) {
+            state.seekRequested = null;
+        }
+
     },
 });
 
@@ -111,6 +127,8 @@ export const {
     nextTrack,
     prevTrack,
     resetPlayer,
+    seek,
+    clearSeekRequest,
 } = playerSlice.actions;
 
 /**

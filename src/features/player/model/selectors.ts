@@ -52,3 +52,7 @@ export const selectQueue = (state: RootState) => selectPlayer(state).queue;
  * Селектор индекса текущего трека в очереди.
  */
 export const selectCurrentIndex = (state: RootState) => selectPlayer(state).currentIndex;
+/**
+ * Селектор перемотки
+ */
+export const selectSeekRequested = (state: RootState) => selectPlayer(state).seekRequested;

@@ -1,16 +1,17 @@
 import { createSelector } from '@reduxjs/toolkit';
 import type { RootState } from "@/app/store";
 import type { Track } from "./types";
+import type { TrackState } from './initialState'; 
 
 /**
  * Базовый селектор среза track.
  */
-export const selectTrackState = (state: RootState) => 
+export const selectTrackState = (state: RootState): TrackState => 
     state.track;
 /**
  * Селектор словаря треков.
  */
-export const selectTracksMap = (state: RootState) => 
+export const selectTracksMap = (state: RootState): Record<string, Track> => 
     selectTrackState(state).tracks;
 /**
  * Селектор порядка отображения.

@@ -45,9 +45,12 @@ export interface PlayerState {
     /**
      * Запрошенная позиция (в секундах).
      *
-     * UI диспатчит setCurrentTime(30) → хук видит изменение currentTime
+     * UI диспатчит setCurrentTime(time) → хук видит изменение currentTime
      * и двигает audio.currentTime. Но чтобы отличить «пользователь двигает
      * слайдер» от «аудио сообщает timeupdate», используем отдельный флаг.
+     *
+     * - null  — нет запроса
+     * - число — запрошенная позиция
      */
-    // seekRequested: number | null 
+    seekRequested: number | null
 }

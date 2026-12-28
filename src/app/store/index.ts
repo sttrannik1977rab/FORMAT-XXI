@@ -1,6 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { playerReducer } from "@/features/player";
 import { trackReducer } from "@/entities/track/model/trackSlice";
+import { playlistReducer } from '@/entities/playlist'
 
 /**
  * Корневой Redux store приложения
@@ -20,6 +21,7 @@ export const store = configureStore({
         // по какому пути лежит состояние: state.player
         player: playerReducer,
         track: trackReducer,
+        playlist: playlistReducer,
     },
 });
 

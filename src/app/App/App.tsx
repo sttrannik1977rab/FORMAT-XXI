@@ -5,7 +5,7 @@ function App() {
     // Аудио-движок работает глобально
     useAudioEngine();
 
-    return <PlayerPage />
+    return <PlayerPage />;
 }
 
 export default App;

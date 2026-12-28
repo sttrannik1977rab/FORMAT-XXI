@@ -50,6 +50,14 @@ export {
 export { useAudioEngine } from './lib/useAudioEngine';
 
 // UI
-export { PlayerControls } from './ui/PlayerControls'
-export { ProgressSlider } from './ui/ProgressSlider'
-export { VolumeSlider } from './ui/VolumeSlider'
+export { PlayerControls } from './ui/PlayerControls';
+export { ProgressSlider } from './ui/ProgressSlider';
+export { VolumeSlider } from './ui/VolumeSlider';
+
+export { seek, clearSeekRequest } from './model/playerSlice';
+export { selectSeekRequested } from './model/selectors';
+
+export { AddFilesButton } from './ui/AddFilesButton';
+export { PlayerDropZone } from './ui/PlayerDropZone';
+
+export { useAddFiles } from './lib/useAddFiles'

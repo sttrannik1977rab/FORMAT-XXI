@@ -16,4 +16,5 @@ export const initialPlayerState: PlayerState = {
     muted: false,
     queue: [],
     currentIndex: -1,
+    seekRequested: null,
 }
